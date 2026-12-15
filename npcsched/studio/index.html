@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NPC Schedule Studio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>NPC Schedule Studio</h1>
+  <span id="town" class="muted"></span>
+  <div class="spacer"></div>
+  <label class="cap" for="drafter">Draft</label>
+  <select id="drafter" title="Who writes the first draft">
+    <option value="quick">Quick drafter</option>
+    <option value="ollama">Local model (Ollama)</option>
+  </select>
+  <input id="seed" type="number" min="0" value="5" title="Seed for the quick drafter">
+  <button id="new">New draft</button>
+  <button id="import" title="Repair a schedules.json you wrote (minutes or HH:MM)">Import JSON</button>
+  <input id="file" type="file" accept=".json,application/json" hidden>
+  <button id="export">Export JSON</button>
+</header>
+
+<div id="banner" class="banner" hidden><span id="banner-text"></span><button id="banner-close" title="Dismiss">&times;</button></div>
+
+<main>
+  <section id="timeline" class="panel">
+    <div id="hours" class="hours"></div>
+    <div id="rows"></div>
+    <div class="cap open-cap">Open hours</div>
+    <div id="openrows"></div>
+    <div id="now" class="now"></div>
+  </section>
+
+  <aside>
+    <section class="panel score">
+      <div id="count" class="count">0</div>
+      <div class="score-text">problems</div>
+      <div class="spacer"></div>
+      <button id="reset">Reset</button>
+      <button id="next" class="blue">Fix next</button>
+      <button id="all" class="green">Fix all</button>
+      <div id="breakdown" class="cap breakdown"></div>
+    </section>
+
+    <section class="panel">
+      <div class="cap">Repair log</div>
+      <div id="log"><p class="muted">Loading the day...</p></div>
+    </section>
+
+    <section class="panel problems">
+      <div class="cap">Problems</div>
+      <div id="problems"></div>
+    </section>
+
+    <section class="panel map" title="Click to enlarge the map">
+      <svg id="map" viewBox="2 1 38 41" preserveAspectRatio="xMidYMid meet"></svg>
+    </section>
+  </aside>
+</main>
+
+<footer class="panel">
+  <button id="play">&#9654; Play day</button>
+  <span id="clock" class="clock">09:00</span>
+  <input id="time" type="range" min="0" max="1439" value="540">
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

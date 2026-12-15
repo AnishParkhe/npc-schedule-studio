@@ -1,0 +1,21 @@
+[project]
+name = "npc-schedule-studio"
+version = "1.0.0"
+description = "Check and repair a village's NPC schedules, then watch the day play out"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+render = ["bpy"]
+test = ["pytest"]
+
+[project.scripts]
+npcsched = "npcsched.__main__:main"
+
+[tool.setuptools]
+packages = ["npcsched"]
+
+[tool.setuptools.package-data]
+npcsched = ["world.json", "studio/*"]

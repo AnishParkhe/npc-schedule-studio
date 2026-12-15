@@ -1,0 +1,7 @@
+out/
+renders/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.blend1
+.venv/

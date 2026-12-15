@@ -1,0 +1,17 @@
+{
+  "town": "Oakhollow",
+  "street_y": 10,
+  "locations": {
+    "cottage_a": {"name": "Moss Cottage", "kind": "home", "x": 2, "y": 6},
+    "cottage_b": {"name": "Reed Cottage", "kind": "home", "x": 20, "y": 14},
+    "mill": {"name": "Water Mill", "kind": "work", "x": 24, "y": 6, "open": "07:00-15:00", "capacity": 2, "style": "mill"},
+    "inn": {"name": "The Sleepy Ox", "kind": "business", "x": 10, "y": 14, "open": "18:00-23:00", "capacity": 3, "evening": true, "style": "tavern"},
+    "green": {"name": "Village Green", "kind": "public", "x": 12, "y": 10, "meals": true}
+  },
+  "villagers": [
+    {"id": "ash", "name": "Ash", "role": "miller", "home": "cottage_a", "work": "mill", "quest": true},
+    {"id": "bea", "name": "Bea", "role": "miller", "home": "cottage_b", "work": "mill"},
+    {"id": "cal", "name": "Cal", "role": "innkeeper", "home": "cottage_b", "work": "inn"}
+  ],
+  "rules": {"quest_window": "10:00-18:00", "quest_minutes": 90, "min_stay": 15, "worker_grace": 20}
+}

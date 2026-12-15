@@ -1,0 +1,44 @@
+{
+  "_notes": [
+      "Millbrook: one small town, 12 villagers.",
+      "Coordinates are on a walking grid: 1 unit = 1 minute on foot. Everyone walks the same streets: from their door straight to the main street (y = street_y), along it, and up to the next door. That route's length is the walking time.",
+      "kind: home | business (open hours, indoors) | work (open hours, outdoors) | public (no hours; the first one is the meeting place quest givers wait at).",
+      "Optional place fields: short and color (how the studio draws it), style (how Blender builds it: house, forge, bakery, store, tavern, chapel, pier, farm, square), meals (people eat lunch there), evening (people go there after work), errands (people shop there), capacity.",
+      "rules.quest_window/quest_minutes: quest givers must be out in town (not at home, not walking) this long. rules.min_stay: the shortest stop the repair will leave. rules.staffing_acts: what counts as minding the shop (default work). A place's break (HH:MM-HH:MM) is a lunch break when it needs no staff. rules.worker_grace: workers may be at their workplace this long before opening and after closing."
+  ],
+  "town": "Millbrook",
+  "street_y": 18,
+  "locations": {
+    "forge_house": {"name": "Forge House", "kind": "home", "x": 8, "y": 14},
+    "bakers_house": {"name": "Baker's House", "kind": "home", "x": 22, "y": 12},
+    "store_house": {"name": "Store House", "kind": "home", "x": 24, "y": 24},
+    "dockside_house": {"name": "Dockside House", "kind": "home", "x": 32, "y": 15},
+    "inn_rooms": {"name": "Inn Rooms", "kind": "home", "x": 3, "y": 22},
+    "vicarage": {"name": "Vicarage", "kind": "home", "x": 21, "y": 4},
+    "farmhouse": {"name": "Farmhouse", "kind": "home", "x": 19, "y": 27},
+    "kits_house": {"name": "Kit's House", "kind": "home", "x": 7, "y": 24},
+    "bram_forge": {"name": "Bram's Forge", "kind": "business", "x": 12, "y": 15, "open": "09:00-17:00", "capacity": 4, "style": "forge", "short": "forge", "color": "#d9733b"},
+    "elsie_bakery": {"name": "Elsie's Bakery", "kind": "business", "x": 19, "y": 15, "open": "06:00-14:00", "capacity": 5, "style": "bakery", "short": "bakery", "color": "#e0b35a", "meals": true},
+    "general_store": {"name": "General Store", "kind": "business", "x": 19, "y": 22, "open": "08:00-18:00", "break": "12:30-13:15", "capacity": 5, "style": "store", "short": "store", "color": "#4f9cc9", "errands": true},
+    "crooked_mug": {"name": "The Crooked Mug", "kind": "business", "x": 12, "y": 22, "open": "17:00-23:30", "capacity": 6, "style": "tavern", "short": "tavern", "color": "#9b5fd1", "evening": true},
+    "chapel": {"name": "Chapel", "kind": "business", "x": 16, "y": 6, "open": "08:00-12:00", "capacity": 12, "style": "chapel", "short": "chapel", "color": "#cfc6b0"},
+    "fishing_pier": {"name": "Fishing Pier", "kind": "work", "x": 36, "y": 16, "open": "05:00-12:00", "capacity": 4, "style": "pier", "short": "pier", "color": "#2fa39a"},
+    "farm": {"name": "Millbrook Farm", "kind": "work", "x": 16, "y": 31, "open": "06:00-17:00", "capacity": 6, "style": "farm", "short": "farm", "color": "#86b55a"},
+    "town_square": {"name": "Town Square", "kind": "public", "x": 16, "y": 18, "capacity": 20, "style": "square", "short": "square", "color": "#e383a3", "evening": true, "meals": true}
+  },
+  "villagers": [
+    {"id": "bram", "name": "Bram", "role": "blacksmith", "home": "forge_house", "work": "bram_forge", "quest": true},
+    {"id": "tess", "name": "Tess", "role": "smith apprentice", "home": "forge_house", "work": "bram_forge"},
+    {"id": "elsie", "name": "Elsie", "role": "baker", "home": "bakers_house", "work": "elsie_bakery"},
+    {"id": "tomas", "name": "Tomas", "role": "baker's boy", "home": "bakers_house", "work": "elsie_bakery"},
+    {"id": "greta", "name": "Greta", "role": "shopkeeper", "home": "store_house", "work": "general_store", "quest": true},
+    {"id": "hob", "name": "Hob", "role": "fisher", "home": "dockside_house", "work": "fishing_pier"},
+    {"id": "wren", "name": "Wren", "role": "fisher", "home": "dockside_house", "work": "fishing_pier", "quest": true},
+    {"id": "odo", "name": "Odo", "role": "innkeeper", "home": "inn_rooms", "work": "crooked_mug"},
+    {"id": "aldo", "name": "Father Aldo", "role": "priest", "home": "vicarage", "work": "chapel", "quest": true},
+    {"id": "pell", "name": "Pell", "role": "farmer", "home": "farmhouse", "work": "farm"},
+    {"id": "mara", "name": "Mara", "role": "farmer", "home": "farmhouse", "work": "farm"},
+    {"id": "kit", "name": "Kit", "role": "errand kid", "home": "kits_house", "work": "town_square", "quest": true}
+  ],
+  "rules": {"quest_window": "09:00-20:00", "quest_minutes": 150, "worker_grace": 30, "min_stay": 15}
+}
