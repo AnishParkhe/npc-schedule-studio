@@ -6,7 +6,7 @@ watch the repaired day: on a map in the browser, or rendered in Blender.
 [![The studio fixing an 80-problem day, then the Blender village living the repaired day](docs/demo.webp)](docs/demo.mp4)
 
 *The studio repairing an 80-problem day step by step, the day played back on the map, then Millbrook in Blender
-from morning to night. [Full video (MP4, 14 s)](docs/demo.mp4).*
+from morning to night. [Full video (MP4, 46 s)](docs/demo.mp4).*
 
 ## Why
 
